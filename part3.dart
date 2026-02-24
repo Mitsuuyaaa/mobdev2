@@ -1,5 +1,20 @@
 import 'part2.dart';
 
+void main() {
+  final todo = Todo(
+    id: "1",
+    text: "Morning run",
+    isDone: false,
+    category: Category.health,
+    priority: Priority.mid,
+  );
+
+  print("Todo: ${todo.text}, Done: ${todo.isDone}, Category: ${todo.category.emoji}, Priority: ${todo.priority.label}");
+
+  final updatedTodo = todo.copyWith(isDone: true);
+  print("Updated Todo Done: ${updatedTodo.isDone}");
+}
+
 class Todo {
   final String id;
   final String text;
@@ -30,19 +45,4 @@ class Todo {
       priority: priority ?? this.priority,
     );
   }
-}
-
-void main() {
-  final todo = Todo(
-    id: "1",
-    text: "Morning run",
-    isDone: false,
-    category: Category.health,
-    priority: Priority.mid,
-  );
-
-  print("Todo: ${todo.text}, Done: ${todo.isDone}, Category: ${todo.category.emoji}, Priority: ${todo.priority.label}");
-
-  final updatedTodo = todo.copyWith(isDone: true);
-  print("Updated Todo Done: ${updatedTodo.isDone}");
 }

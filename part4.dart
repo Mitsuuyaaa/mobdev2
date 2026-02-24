@@ -1,30 +1,6 @@
 import 'part3.dart';
 import 'part2.dart';
 
-List<Todo> addTodo(List<Todo> todos, String text, Category category, Priority priority) {
-  final newTodo = Todo(
-    id: DateTime.now().millisecondsSinceEpoch.toString(),
-    text: text,
-    isDone: false,
-    category: category,
-    priority: priority,
-  );
-  return [...todos, newTodo];
-}
-
-List<Todo> deleteTodo(List<Todo> todos, String id) {
-  return todos.where((t) => t.id != id).toList();
-}
-
-List<Todo> toggleTodo(List<Todo> todos, String id) {
-  return todos.map((t) {
-    if (t.id == id) {
-      return t.copyWith(isDone: !t.isDone);
-    }
-    return t;
-  }).toList();
-}
-
 void main() {
   var todos = [
     Todo(id: "1", text: "Morning run", isDone: false, category: Category.health, priority: Priority.mid),
@@ -55,4 +31,28 @@ void main() {
 
   newTodos = deleteTodo(newTodos, newTodos.last.id);
   print("After delete: ${newTodos.length} todos");
+}
+
+List<Todo> addTodo(List<Todo> todos, String text, Category category, Priority priority) {
+  final newTodo = Todo(
+    id: DateTime.now().millisecondsSinceEpoch.toString(),
+    text: text,
+    isDone: false,
+    category: category,
+    priority: priority,
+  );
+  return [...todos, newTodo];
+}
+
+List<Todo> deleteTodo(List<Todo> todos, String id) {
+  return todos.where((t) => t.id != id).toList();
+}
+
+List<Todo> toggleTodo(List<Todo> todos, String id) {
+  return todos.map((t) {
+    if (t.id == id) {
+      return t.copyWith(isDone: !t.isDone);
+    }
+    return t;
+  }).toList();
 }
